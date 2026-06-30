@@ -1,0 +1,329 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #eef5ff 0%, #f8fbff 100%);
+}
+
+/* ===========================
+   PAGE
+=========================== */
+
+.basic-page {
+  min-height: 100vh;
+  padding: 40px 70px;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.basic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo h2 {
+  font-size: 30px;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.logo-icon {
+  font-size: 30px;
+}
+
+.step-text {
+  background: #dbeafe;
+  color: #2563eb;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.page-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.page-title h1 {
+  font-size: 42px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.page-title p {
+  font-size: 18px;
+  color: #64748b;
+}
+
+/* ===========================
+   STEPPER
+=========================== */
+
+.stepper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 45px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #d1d5db;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+  transition: .3s;
+}
+
+.step.active .circle {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.line {
+  width: 80px;
+  height: 3px;
+  background: #dbeafe;
+  border-radius: 10px;
+}
+
+/* ===========================
+   MAIN CARD
+=========================== */
+
+.profile-card{
+    max-width:1300px;
+    margin:auto;
+    background:#fff;
+    border-radius:24px;
+    padding:45px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:50px;
+
+    box-shadow:
+    0 15px 45px rgba(37,99,235,.08);
+
+    border:1px solid #edf2f7;
+}
+
+/* LEFT */
+
+.left-section{
+    display:flex;
+    flex-direction:column;
+}
+
+/* RIGHT */
+
+.right-section{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#f8fbff;
+    border-radius:20px;
+    padding:35px;
+}
+
+/* Section Heading */
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:35px;
+}
+
+.icon-box{
+    width:65px;
+    height:65px;
+    border-radius:18px;
+    background:#eef4ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#2563eb;
+}
+
+.section-title h2{
+    font-size:30px;
+    color:#1e293b;
+}
+
+.section-title p{
+    color:#64748b;
+    margin-top:6px;
+}
+/* ===========================
+   PHOTO UPLOAD
+=========================== */
+
+.photo-upload{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:30px;
+    cursor:pointer;
+}
+
+.photo-circle{
+    width:120px;
+    height:120px;
+    border:2px dashed #cbd5e1;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#64748b;
+    position:relative;
+    transition:.3s;
+}
+
+.photo-circle:hover{
+    border-color:#2563eb;
+    transform:scale(1.03);
+}
+
+.photo-circle button{
+    position:absolute;
+    right:-5px;
+    bottom:8px;
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:50%;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.photo-upload span{
+    margin-top:15px;
+    font-weight:600;
+}
+
+.photo-upload small{
+    color:#64748b;
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-bottom:25px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+    font-weight:600;
+    margin-bottom:10px;
+    color:#1e293b;
+}
+
+.location{
+    margin-bottom:30px;
+}
+
+.input-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    border:1px solid #dbe4f0;
+    border-radius:12px;
+    padding:0 15px;
+    height:56px;
+    transition:.3s;
+}
+
+.input-box:hover{
+    border-color:#2563eb;
+}
+
+.input-box:focus-within{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+.input-box input,
+.input-box select{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:15px;
+    background:transparent;
+}
+
+.input-box svg{
+    color:#64748b;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.next-btn{
+    width:100%;
+    height:56px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#2563eb,#4f46e5);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.next-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(37,99,235,.25);
+}
