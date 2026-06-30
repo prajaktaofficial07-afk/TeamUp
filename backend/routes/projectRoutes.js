@@ -11,7 +11,8 @@ const {
   handleRequest,
   getUserStats,
   getProjectMessages,
-  postProjectMessage
+  postProjectMessage,
+  removeMember
 } = require("../controllers/projectController");
 
 // Get dashboard profile statistics (needs to be placed before /:id)
@@ -38,5 +39,8 @@ router.put("/requests/:id", authMiddleware, handleRequest);
 // Project Workspace Messages / Chat
 router.get("/:id/messages", authMiddleware, getProjectMessages);
 router.post("/:id/messages", authMiddleware, postProjectMessage);
+
+// Remove teammate from project and delete their chat history
+router.delete("/:id/members/:userId", authMiddleware, removeMember);
 
 module.exports = router;

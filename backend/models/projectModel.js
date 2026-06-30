@@ -368,6 +368,73 @@ const Project = {
     `;
     db.query(sql, [projectId], callback);
   },
+
+  // Remove a teammate from project, along with their messages and join request
+  removeMember: (projectId, userId, callback) => {
+    db.getConnection((err, conn) => {
+      if (err) return callback(err);
+
+      conn.beginTransaction((err) => {
+        if (err) {
+          conn.release();
+          return callback(err);
+        }
+
+        // Delete from project_members
+        conn.query(
+          "DELETE FROM project_members WHERE project_id = ? AND user_id = ?",
+          [projectId, userId],
+          (err) => {
+            if (err) {
+              return conn.rollback(() => {
+                conn.release();
+                callback(err);
+              });
+            }
+
+            // Delete user's messages for this project
+            conn.query(
+              "DELETE FROM project_messages WHERE project_id = ? AND user_id = ?",
+              [projectId, userId],
+              (err) => {
+                if (err) {
+                  return conn.rollback(() => {
+                    conn.release();
+                    callback(err);
+                  });
+                }
+
+                // Delete join request to allow re-requesting in the future
+                conn.query(
+                  "DELETE FROM join_requests WHERE project_id = ? AND user_id = ?",
+                  [projectId, userId],
+                  (err) => {
+                    if (err) {
+                      return conn.rollback(() => {
+                        conn.release();
+                        callback(err);
+                      });
+                    }
+
+                    conn.commit((err) => {
+                      if (err) {
+                        return conn.rollback(() => {
+                          conn.release();
+                          callback(err);
+                        });
+                      }
+                      conn.release();
+                      callback(null);
+                    });
+                  }
+                );
+              }
+            );
+          }
+        );
+      });
+    });
+  },
 };
 
 module.exports = Project;

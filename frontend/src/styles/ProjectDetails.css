@@ -231,6 +231,27 @@
   border-radius: 4px;
 }
 
+.member-remove-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.member-remove-btn:hover {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
 /* Sidebar Details */
 .details-sidebar {
   display: flex;

@@ -268,3 +268,42 @@ exports.postProjectMessage = (req, res) => {
     });
   });
 };
+
+// Remove a member from the project and clean up their data
+exports.removeMember = (req, res) => {
+  const projectId = req.params.id;
+  const targetUserId = req.params.userId;
+  const currentUserId = req.user.id;
+
+  // 1. Verify project exists
+  Project.findById(projectId, (err, project) => {
+    if (err || !project) {
+      return res.status(404).json({ message: "Project not found." });
+    }
+
+    // 2. Verify that the requesting user is the project owner
+    if (project.ownerId !== currentUserId) {
+      return res.status(403).json({ message: "Only the project owner can remove team members." });
+    }
+
+    // 3. Verify that the owner is not trying to remove themselves
+    if (String(targetUserId) === String(currentUserId)) {
+      return res.status(400).json({ message: "Project owners cannot remove themselves from the project." });
+    }
+
+    // 4. Verify that the target user is actually a member of the project
+    const isMember = project.members.some((m) => String(m.userId) === String(targetUserId));
+    if (!isMember) {
+      return res.status(400).json({ message: "The specified user is not a member of this project." });
+    }
+
+    // 5. Remove member from database, delete messages and clear join requests
+    Project.removeMember(projectId, targetUserId, (err) => {
+      if (err) {
+        console.error("Error removing project member:", err);
+        return res.status(500).json({ message: "Failed to remove member." });
+      }
+      res.status(200).json({ message: "Teammate removed and their messages deleted successfully." });
+    });
+  });
+};

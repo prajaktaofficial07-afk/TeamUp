@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, Plus, Bookmark, Calendar, Clock, MapPin, Send, Paperclip, X, File, Download, Image } from "lucide-react";
+import { ArrowLeft, Check, Plus, Bookmark, Calendar, Clock, MapPin, Send, Paperclip, X, File, Download, Image, UserMinus } from "lucide-react";
 import { API_BASE_URL } from "../config";
 import "../styles/ProjectDetails.css";
 import Skeleton from "../components/Skeleton";
@@ -238,6 +238,49 @@ export default function ProjectDetails() {
     }
   };
 
+  const handleRemoveMember = async (userId, fullName) => {
+    if (!window.confirm(`Are you sure you want to remove ${fullName} from the project? This will also permanently delete all of their messages in the chat.`)) {
+      return;
+    }
+
+    const token = localStorage.getItem("token");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${id}/members/${userId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to remove member.");
+      }
+
+      alert(data.message || "Member removed successfully.");
+
+      // Refresh project details
+      const projectRes = await fetch(`${API_BASE_URL}/api/projects/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (projectRes.ok) {
+        const projData = await projectRes.json();
+        setProject(projData);
+      }
+
+      // Refresh chat messages
+      const chatRes = await fetch(`${API_BASE_URL}/api/projects/${id}/messages`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (chatRes.ok) {
+        const chatData = await chatRes.json();
+        setChatMessages(chatData);
+      }
+    } catch (err) {
+      alert(err.message || "An error occurred while removing the member.");
+    }
+  };
+
   if (loading) {
     return (
       <div className="project-details-page animate-fade-in">
@@ -429,6 +472,15 @@ export default function ProjectDetails() {
                         <p>{member.branch || "Student"} • {member.college ? member.college.split(" ")[0] : "College"}</p>
                         <span className="role-tag">{member.userId === project.ownerId ? "Lead" : "Teammate"}</span>
                       </div>
+                      {isOwner && member.userId !== project.ownerId && (
+                        <button
+                          className="member-remove-btn"
+                          onClick={() => handleRemoveMember(member.userId, member.fullName)}
+                          title="Remove teammate"
+                        >
+                          <UserMinus size={16} />
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
