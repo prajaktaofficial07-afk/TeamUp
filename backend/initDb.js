@@ -9,12 +9,14 @@ if (process.env.NODE_ENV === "production") {
   process.exit(1);
 }
 
-// Create connection (initially without database since schema.sql will create it)
-const connection = mysql.createConnection({
-  host: process.env.DB_HOST || "localhost",
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "root",
-});
+// Create connection
+const connection = process.env.DATABASE_URL
+  ? mysql.createConnection(process.env.DATABASE_URL)
+  : mysql.createConnection({
+      host: process.env.DB_HOST || "localhost",
+      user: process.env.DB_USER || "root",
+      password: process.env.DB_PASSWORD || "root",
+    });
 
 connection.connect((err) => {
   if (err) {
@@ -38,10 +40,20 @@ connection.connect((err) => {
   const cleanSql = schemaSql.replace(/--.*$/gm, "");
 
   // Split SQL commands by semicolon, removing blank lines
-  const queries = cleanSql
+  let queries = cleanSql
     .split(";")
     .map((query) => query.trim())
     .filter((query) => query.length > 0);
+
+  // Filter out database creation/selection queries if using a direct connection URI (common in cloud databases like Aiven)
+  if (process.env.DATABASE_URL) {
+    queries = queries.filter((query) => {
+      const upperQuery = query.toUpperCase();
+      return !upperQuery.startsWith("DROP DATABASE") &&
+             !upperQuery.startsWith("CREATE DATABASE") &&
+             !upperQuery.startsWith("USE ");
+    });
+  }
 
   let queryIndex = 0;
 

@@ -2,19 +2,21 @@ const mysql = require("mysql2");
 require("dotenv").config();
 
 // Create connection
-const connection = mysql.createConnection({
-  host: process.env.DB_HOST || "localhost",
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "root",
-  database: process.env.DB_NAME || "teamup"
-});
+const connection = process.env.DATABASE_URL
+  ? mysql.createConnection(process.env.DATABASE_URL)
+  : mysql.createConnection({
+      host: process.env.DB_HOST || "localhost",
+      user: process.env.DB_USER || "root",
+      password: process.env.DB_PASSWORD || "root",
+      database: process.env.DB_NAME || "teamup"
+    });
 
 connection.connect((err) => {
   if (err) {
     console.error("❌ Failed to connect to MySQL database:", err.message);
     process.exit(1);
   }
-  console.log("✅ Connected to MySQL database:", process.env.DB_NAME || "teamup");
+  console.log("✅ Connected to MySQL database.");
 
   const migrations = [
     {
